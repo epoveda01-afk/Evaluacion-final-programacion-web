@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        .form-container {
+            margin-top: 20px;
+        }
+        .tooltip {
+            visibility: hidden;
+            width: 120px;
+            background-color: black;
+            color: #fff;
+            text-align: center;
+            border-radius: 5px;
+            padding: 5px 0;
+            position: absolute;
+            z-index: 1;
+        }
+        .input-container {
+            position: relative;
+        }
+        .input-container:hover .tooltip {
+            visibility: visible;
+        }
+        .error-msg {
+            color: red;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 15px;
+        }
+        .result-box {
+            margin: 20px auto;
+            max-width: 400px;
+            padding: 15px;
+            background-color: #fff;
+            border-left: 4px solid #4CAF50;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <h1>Calculadora de Compras</h1>
+    <div class="form-container">
+        <form method="post" action="{{ url_for('exercise1') }}">
+            <div class="input-container">
+                <label for="name">Nombre:</label>
+                <input type="text" id="name" name="name">
+            </div>
+            <div class="input-container">
+                <label for="age">Edad:</label>
+                <input type="number" id="age" name="age">
+            </div>
+            <div class="input-container">
+                <label for="tins">Tarros de pintura a comprar:</label>
+                <input type="number" id="tins" name="tins">
+            </div>
+            <button type="submit">Calcular</button>
+        </form>
+    </div>
+
+    {% if error %}
+        <p class="error-msg">{{ message }}</p>
+    {% endif %}
+
+    {% if result %}
+        <div class="result-box">
+            <h2>Resultado</h2>
+            <p><strong>Nombre:</strong> {{ result.name }}</p>
+            <p><strong>Total sin descuento:</strong> ${{ result.total_without_discount }}</p>
+            <p><strong>Total a pagar:</strong> ${{ result.total_with_discount }}</p>
+        </div>
+    {% endif %}
+
+    <a href="{{ url_for('index') }}">Retroceder</a>
+</body>
+</html>

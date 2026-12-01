@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Menú Principal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        .menu {
+            text-align: center;
+            margin: 20px 0;
+            background-color: #f4f4f4;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #4CAF50;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .title {
+            font-size: 2em;
+            font-family: 'Arial Black', sans-serif;
+            color: #333;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="menu SuperCompuHyperMegared">
+        <div class="title">SuperCompuHyperMegared</div>
+        <a href="{{ url_for('exercise1') }}">Ejercicio 1</a><br>
+        <a href="{{ url_for('exercise2') }}">Ejercicio 2</a><br>
+    </div>
+</body>
+</html>
